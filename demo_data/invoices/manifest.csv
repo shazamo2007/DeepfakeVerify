@@ -1,0 +1,6 @@
+original_file,modified_file,modification_label,change
+invoice_001_original.jpg,invoice_001_total_changed.jpg,total_changed,total 29788.20 -> 30788.20
+invoice_002_original.jpg,invoice_002_date_changed.jpg,date_changed,date 2026-04-23 -> 2026-02-31 (impossible date)
+invoice_003_original.jpg,invoice_003_item_amount_changed.jpg,item_amount_changed,first item amount 9250.00 -> 9750.00
+invoice_004_original.jpg,invoice_004_invoice_number_removed.jpg,invoice_number_removed,invoice number INV-004 erased
+invoice_005_original.jpg,invoice_005_company_changed.jpg,company_changed,company Red Sea Trading -> Global Imports LLC

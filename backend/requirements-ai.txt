@@ -1,0 +1,3 @@
+# Install only if you have added backend/models/deepfake_mobilenetv2.keras
+-r requirements.txt
+tensorflow-cpu==2.16.1

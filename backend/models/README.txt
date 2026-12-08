@@ -1,0 +1,1 @@
+Export/download the trained MobileNetV2 model from the AI Detection notebook and place it here as deepfake_mobilenetv2.keras. Then install backend/requirements-ai.txt and restart the API. Without the model file, AI inference remains disabled. The notebook's model metrics are not live predictions.
