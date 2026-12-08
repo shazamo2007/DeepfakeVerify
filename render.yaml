@@ -2,6 +2,7 @@ services:
   - type: web
     name: deepfakeverify-api
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
@@ -11,6 +12,7 @@ services:
         value: 3.11.9
       - key: MAX_UPLOAD_MB
         value: 25
+
   - type: web
     name: deepfakeverify-frontend
     runtime: static
