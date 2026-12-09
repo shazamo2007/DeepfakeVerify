@@ -76,6 +76,14 @@ function App() {
       {result && <section className="results">
         <div className="section-heading"><div><div className="eyebrow">02 / ANALYSIS</div><h2>Inspection results</h2></div><span className="result-file">{result.file_name}</span></div>
         <div className="notice"><AlertTriangle size={17}/><span><b>Indicators, not a verdict.</b> These automated checks cannot prove authenticity or determine who created or edited a file.</span></div>
+        {result.final_assessment && <div className={`assessment ${result.final_assessment.level}`}>
+          <div className="assessment-head">{result.final_assessment.level === "review" ? <AlertTriangle size={22}/> : <CheckCircle2 size={22}/>}<h3>{result.final_assessment.label}</h3><span>{result.final_assessment.indicators.length} indicator{result.final_assessment.indicators.length === 1 ? "" : "s"}</span></div>
+          {result.final_assessment.indicators.length > 0 && <ol>{result.final_assessment.indicators.map((x,i)=><li key={i}>{x}</li>)}</ol>}
+        </div>}
+        {(result.evidence_image || result.ela_image) && <div className="evidence-grid">
+          {result.evidence_image && <figure className="evidence-card wide"><figcaption><span className="card-kicker">EVIDENCE IMAGE</span><p>Your file with every finding marked on it. Red box: a line that failed a rule. Orange area: compressed differently from the rest.</p></figcaption><a href={result.evidence_image} target="_blank" rel="noreferrer"><img src={result.evidence_image} alt="Uploaded file with the findings marked"/></a></figure>}
+          {result.ela_image && <figure className="evidence-card"><figcaption><span className="card-kicker">ELA MAP</span><p>Brighter areas changed more when the image was re-saved. A bright spot on otherwise dim text deserves a closer look.</p></figcaption><img className="ela" src={result.ela_image} alt="Error level analysis map"/></figure>}
+        </div>}
         <div className="result-grid">
           <article className="result-card"><div className="card-head"><span className="card-icon"><ScanSearch size={18}/></span><span className="card-kicker">IMAGE FORENSICS</span></div><h3>{ela?.verdict || "Not available"}</h3><p>{ela?.reliable ? `ELA hotspot ratio: ${ela.hotspot_ratio}` : "ELA is not reliable for this image format."}</p><div className="metric-list"><div><span>Format</span><b>{meta?.format || "—"}</b></div><div><span>Dimensions</span><b>{meta ? `${meta.width} × ${meta.height}` : "—"}</b></div><div><span>EXIF metadata</span><b>{meta?.has_exif ? "Present" : "Not found"}</b></div><div><span>Software tag</span><b>{meta?.software || "Not found"}</b></div></div>
             {result.image_forensics?.flags?.length > 0 ? <ul className="flag-list">{result.image_forensics.flags.map((x,i)=><li key={i}><AlertTriangle size={14}/>{x}</li>)}</ul> : <div className="good-note"><CheckCircle2 size={15}/> No metadata/ELA indicators flagged.</div>}
